@@ -1,0 +1,81 @@
+html<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Stock Key</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;padding:15px}
+.top{background:#0f172a;color:white;padding:18px;border-radius:14px;text-align:center}
+.top h1{font-size:24px}
+.top p{opacity:.8;font-size:13px;margin-top:4px}
+.search{margin:15px 0;display:flex;gap:8px}
+.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+.search button{background:#2563eb;color:white;border:none;padding:12px 16px;border-radius:10px;font-weight:bold}
+.card{background:white;padding:15px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
+.card input,.card select{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.add{background:#16a34a;color:white;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px}
+.item{background:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.item b{font-size:16px}
+.item small{color:#64748b}
+.qty{font-size:20px;font-weight:bold;color:#2563eb}
+.btns button{border:none;padding:8px 11px;border-radius:8px;font-weight:bold;margin-left:4px}
+.plus{background:#dcfce7}
+.minus{background:#fee2e2}
+.del{background:#f1f5f9}
+.empty{text-align:center;color:#94a3b8;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>🔑 Bright Stock Key</h1>
+<p>Bright Stock - Easy Stock Manage</p>
+</div>
+
+<div class="search">
+<input id="search" placeholder="Search item... ex: Key, Lock" oninput="show()">
+<button onclick="show()">Search</button>
+</div>
+
+<div class="card">
+<b>+ Navo Stock Umervo</b>
+<input id="name" placeholder="Item nu naam - ex: Godrej Key">
+<input id="qty" type="number" placeholder="Qty - ex: 10">
+<input id="price" type="number" placeholder="Price - ex: 150">
+<button class="add" onclick="addItem()">+ ADD STOCK</button>
+</div>
+
+<div id="list"></div>
+<div id="empty" class="empty">Have koi stock nathi. Upar thi add karo.</div>
+
+<script>
+let stock = JSON.parse(localStorage.getItem('bright_stock') || '[]');
+function save(){ localStorage.setItem('bright_stock', JSON.stringify(stock)); show(); }
+function addItem(){
+let n=document.getElementById('name').value.trim();
+let q=parseInt(document.getElementById('qty').value)||0;
+let p=parseInt(document.getElementById('price').value)||0;
+if(!n){ alert('Naam lakho bhai'); return; }
+stock.unshift({name:n,qty:q,price:p});
+document.getElementById('name').value='';document.getElementById('qty').value='';document.getElementById('price').value='';
+save();
+}
+function change(i,d){ stock[i].qty+=d; if(stock[i].qty<0) stock[i].qty=0; save(); }
+function del(i){ if(confirm('Delete karvu che?')){ stock.splice(i,1); save(); } }
+function show(){
+let s=document.getElementById('search').value.toLowerCase();
+let html='';
+stock.forEach((it,i)=>{
+if(it.name.toLowerCase().includes(s)){
+html+=`<div class="item"><div><b>${it.name}</b><br><small>Rs. ${it.price} / piece</small></div><div style="text-align:right"><div class="qty">${it.qty} pcs</div><div class="btns"><button class="plus" onclick="change(${i},1)">+</button><button class="minus" onclick="change(${i},-1)">-</button><button class="del" onclick="del(${i})">🗑️</button></div></div></div>`;
+}
+});
+document.getElementById('list').innerHTML=html;
+document.getElementById('empty').style.display = stock.length?'none':'block';
+}
+show();
+</script>
+</body>
+</html>
