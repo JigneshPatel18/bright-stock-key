@@ -6,76 +6,216 @@ html<!DOCTYPE html>
 <title>Bright Stock Key</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;padding:15px}
-.top{background:#0f172a;color:white;padding:18px;border-radius:14px;text-align:center}
-.top h1{font-size:24px}
-.top p{opacity:.8;font-size:13px;margin-top:4px}
-.search{margin:15px 0;display:flex;gap:8px}
-.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
-.search button{background:#2563eb;color:white;border:none;padding:12px 16px;border-radius:10px;font-weight:bold}
-.card{background:white;padding:15px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
-.card input,.card select{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.add{background:#16a34a;color:white;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px}
-.item{background:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.item b{font-size:16px}
-.item small{color:#64748b}
-.qty{font-size:20px;font-weight:bold;color:#2563eb}
-.btns button{border:none;padding:8px 11px;border-radius:8px;font-weight:bold;margin-left:4px}
-.plus{background:#dcfce7}
-.minus{background:#fee2e2}
-.del{background:#f1f5f9}
-.empty{text-align:center;color:#94a3b8;margin-top:30px}
+body{background:#f1f5f9;padding:12px;padding-bottom:80px}
+.top{background:#0f172a;color:#fff;padding:16px;border-radius:14px;text-align:center}
+.top h1{font-size:22px}.top p{font-size:12px;opacity:.8}
+.dash{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+.dash div{background:#fff;padding:10px;border-radius:12px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.dash b{font-size:16px;display:block}.dash span{font-size:11px;color:#64748b}
+.backupBar{display:flex;gap:8px;margin-bottom:12px}
+.backupBar button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;font-size:13px;color:#fff}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.tabs button{flex:1;padding:11px 4px;border:none;border-radius:10px;font-weight:bold;background:#e2e8f0;font-size:12px}
+.tabs button.active{background:#2563eb;color:#fff}
+.card{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
+.card label{font-size:13px;font-weight:bold;color:#334155;display:block;margin-top:10px}
+.card input,.card select{width:100%;padding:11px;margin-top:5px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.searchbox{width:100%;padding:12px;border-radius:10px;border:2px solid #2563eb;margin-bottom:12px;font-size:15px;outline:none}
+.add{background:#16a34a;color:#fff;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:14px}
+.add2{background:#dc2626}.pdf{background:#7c3aed}.wa{background:#25D366}.editMode{background:#f59e0b!important}
+.item{background:#fff;padding:13px;border-radius:12px;margin-bottom:9px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.item.low{border-left:5px solid #dc2626}
+.item.expire{border-left:5px solid #f59e0b}
+.item b{font-size:15px}.item small{color:#64748b;line-height:1.7;display:block;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qty{font-size:20px;font-weight:bold;color:#2563eb;white-space:nowrap}
+.del{border:none;padding:7px 10px;border-radius:8px;background:#fee2e2;font-weight:bold}
+.editBtn{border:none;padding:7px 10px;border-radius:8px;background:#fef3c7;font-weight:bold}
+.paidBtn{border:none;padding:7px 10px;border-radius:8px;background:#dcfce7;font-weight:bold;margin-left:5px}
+.callBtn{border:none;padding:7px 10px;border-radius:8px;background:#dbeafe;font-weight:bold;margin-left:5px}
+.renewBtn{border:none;padding:7px 10px;border-radius:8px;background:#fef3c7;font-weight:bold;margin-left:5px}
+.empty{text-align:center;color:#94a3b8;margin-top:20px}
+h3{margin:10px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th,td{border:1px solid #ddd;padding:7px;text-align:left} th{background:#0f172a;color:#fff}
+.alert{background:#fee2e2;color:#991b1b;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin-bottom:10px;text-align:center}
+.alert2{background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin-bottom:10px;text-align:center}
+@media print{ body{padding:0;background:#fff} .no-print{display:none!important} #page-report{display:block!important} #printHead{display:block!important} }
+#printHead{display:none;text-align:center;margin-bottom:10px}
 </style>
 </head>
 <body>
-
-<div class="top">
-<h1>🔑 Bright Stock Key</h1>
-<p>Bright Stock - Easy Stock Manage</p>
+<div class="top no-print"><h1>🔑 Bright Stock Key</h1><p>Purchase - Sales - Profit - Udhar - Auto Renewal</p></div>
+<div class="dash no-print">
+<div><b id="dStock">0</b><span>📦 Total Stock</span></div>
+<div><b id="dPur">0</b><span>📥 Purchase</span></div>
+<div><b id="dSale">0</b><span>📤 Sales</span></div>
+<div><b id="dProfit" style="color:#16a34a">Rs.0</b><span>💰 Nafa</span></div>
 </div>
-
-<div class="search">
-<input id="search" placeholder="Search item... ex: Key, Lock" oninput="show()">
-<button onclick="show()">Search</button>
+<div class="backupBar no-print">
+<button style="background:#0f172a" onclick="downloadBackup()">📥 BACKUP DOWNLOAD</button>
+<button style="background:#f59e0b" onclick="document.getElementById('fileInput').click()">📤 BACKUP UPLOAD</button>
+<input type="file" id="fileInput" accept=".json" style="display:none" onchange="uploadBackup(event)">
 </div>
-
-<div class="card">
-<b>+ Navo Stock Umervo</b>
-<input id="name" placeholder="Item nu naam - ex: Godrej Key">
-<input id="qty" type="number" placeholder="Qty - ex: 10">
-<input id="price" type="number" placeholder="Price - ex: 150">
-<button class="add" onclick="addItem()">+ ADD STOCK</button>
+<div id="lowAlert" class="alert no-print" style="display:none"></div>
+<div id="expAlert" class="alert2 no-print" style="display:none"></div>
+<div class="tabs no-print">
+<button id="t1" class="active" onclick="tab('stock')">📦 STOCK</button>
+<button id="t2" onclick="tab('purchase')">📥 PURCHASE</button>
+<button id="t3" onclick="tab('sales')">📤 SALES</button>
+<button id="t4" onclick="tab('udhar')">💳 UDHAR</button>
+<button id="t6" onclick="tab('renewal')">🔔 RENEWAL</button>
+<button id="t5" onclick="tab('report')">📄 REPORT</button>
 </div>
-
-<div id="list"></div>
-<div id="empty" class="empty">Have koi stock nathi. Upar thi add karo.</div>
-
+<div id="page-stock" class="no-print">
+<input id="search" class="searchbox" placeholder="🔍 Search..." oninput="showAll()">
+<div id="stockList"></div>
+</div>
+<div id="page-purchase" style="display:none" class="no-print">
+<div class="card"><b id="p-title">📥 Purchase Entry</b>
+<label>Date</label><input id="p-date" type="date">
+<label>Vendor Name</label><input id="p-vendor" placeholder="Vendor Name">
+<label>Mobile Number</label><input id="p-mobile" type="tel" placeholder="Ex: 98765 43210">
+<label>Item Name</label><select id="p-item"></select>
+<label>Batch Code Number</label><input id="p-batch" placeholder="Ex: BATCH-123">
+<label>Qty</label><input id="p-qty" type="number" placeholder="Qty">
+<label>Purchase Price (1 Pc No Bhav)</label><input id="p-price" type="number" placeholder="Ex: 120">
+<button class="add" id="p-btn" onclick="addPurchase()">+ PURCHASE ADD KARO</button>
+<button class="add" style="background:#64748b;display:none" id="p-cancel" onclick="cancelEditP()">CANCEL EDIT</button>
+</div>
+<input id="searchP" class="searchbox" placeholder="🔍 Purchase ma Shodho..." oninput="showAll()">
+<div id="purchaseList"></div>
+</div>
+<div id="page-sales" style="display:none" class="no-print">
+<div class="card"><b id="s-title">📤 Sales Entry</b>
+<label>Date (Sales Date - Expiry Aap-mede Ganase)</label><input id="s-date" type="date">
+<label>Customer Name</label><input id="s-vendor" placeholder="Customer Name">
+<label>Mobile Number</label><input id="s-mobile" type="tel" placeholder="Ex: 98765 43210">
+<label>Item Name</label><select id="s-item"></select>
+<label>Batch Code Number</label><input id="s-batch" placeholder="Ex: BATCH-123">
+<label>Qty</label><input id="s-qty" type="number" placeholder="Qty" oninput="calcTotal()">
+<label>Selling Price (1 Pc No Bhav)</label><input id="s-price" type="number" placeholder="Ex: 150" oninput="calcTotal()">
+<label>Total Amount (Auto)</label><input id="s-total" type="number" readonly style="background:#f8fafc">
+<label>Customer e Ketla Aapya? (Paid)</label><input id="s-paid" type="number" placeholder="Ex: 1000" oninput="calcTotal()">
+<label>Baki / Udhar (Auto)</label><input id="s-baki" type="number" readonly style="background:#fef3c7">
+<p style="font-size:12px;color:#16a34a;margin-top:6px">✅ Expiry Date nakhvanu NATHI - Sales Date + 1 YEAR / 3 YEAR thi aap-mede thai jase</p>
+<button class="add add2" id="s-btn" onclick="addSales()">- SALES ADD KARO</button>
+<button class="add" style="background:#64748b;display:none" id="s-cancel" onclick="cancelEditS()">CANCEL EDIT</button>
+</div>
+<input id="searchS" class="searchbox" placeholder="🔍 Sales ma Shodho..." oninput="showAll()">
+<div id="salesList"></div>
+</div>
+<div id="page-udhar" style="display:none" class="no-print">
+<div class="card"><b>💳 Udhar / Baki Hisab</b></div>
+<input id="searchU" class="searchbox" placeholder="🔍 Udhar ma Shodho..." oninput="showAll()">
+<div id="udharList"></div>
+<button class="add wa" onclick="shareUdhar()">📱 Badhu Udhar WhatsApp Par Moklo</button>
+</div>
+<div id="page-renewal" style="display:none" class="no-print">
+<div class="card"><b>🔔 Renewal Reminder - AUTO</b><p style="font-size:13px;color:#64748b;margin-top:5px">Sales Date thi aap-mede ganay che. Koi date nakhvanu nahi.</p></div>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<button style="flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;background:#dc2626;color:#fff" onclick="setRenewFilter('expired')">❌ Expire Thai Gaya</button>
+<button style="flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;background:#f59e0b;color:#fff" onclick="setRenewFilter('7')">⚠️ 7 Divas Ma</button>
+<button style="flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;background:#2563eb;color:#fff" onclick="setRenewFilter('30')">📅 30 Divas Ma</button>
+<button style="flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;background:#16a34a;color:#fff" onclick="setRenewFilter('all')">Badha</button>
+</div>
+<input id="searchRw" class="searchbox" placeholder="🔍 Renewal ma Shodho..." oninput="showAll()">
+<div id="renewalList"></div>
+</div>
+<div id="page-report" style="display:none">
+<div class="card no-print"><b>📄 Report</b>
+<label>From Date</label><input id="f-date" type="date">
+<label>To Date</label><input id="t-date" type="date">
+<label>Kai Report?</label><select id="r-type" onchange="showReport()"><option value="all">Badhu</option><option value="purchase">Khali Purchase</option><option value="sales">Khali Sales</option><option value="stock">Khali Stock</option><option value="udhar">Khali Udhar</option></select>
+<label>Item Filter</label><select id="r-item" onchange="showReport()"><option value="ALL">ALL ITEMS</option></select>
+<label>🔍 Search</label><input id="searchR" placeholder="Customer / Vendor / Mobile / Batch / Date..." oninput="showReport()">
+<button class="add pdf" onclick="downloadPDF()">📥 PDF DOWNLOAD</button>
+<button class="add wa" onclick="shareReport()">📱 WhatsApp PAR MOKLO</button>
+</div>
+<div id="printHead"><h2>🔑 Bright Stock Key - Report</h2><p id="printDate"></p></div>
+<div id="reportList"></div>
+</div>
 <script>
-let stock = JSON.parse(localStorage.getItem('bright_stock') || '[]');
-function save(){ localStorage.setItem('bright_stock', JSON.stringify(stock)); show(); }
-function addItem(){
-let n=document.getElementById('name').value.trim();
-let q=parseInt(document.getElementById('qty').value)||0;
-let p=parseInt(document.getElementById('price').value)||0;
-if(!n){ alert('Naam lakho bhai'); return; }
-stock.unshift({name:n,qty:q,price:p});
-document.getElementById('name').value='';document.getElementById('qty').value='';document.getElementById('price').value='';
-save();
-}
-function change(i,d){ stock[i].qty+=d; if(stock[i].qty<0) stock[i].qty=0; save(); }
-function del(i){ if(confirm('Delete karvu che?')){ stock.splice(i,1); save(); } }
-function show(){
-let s=document.getElementById('search').value.toLowerCase();
-let html='';
-stock.forEach((it,i)=>{
-if(it.name.toLowerCase().includes(s)){
-html+=`<div class="item"><div><b>${it.name}</b><br><small>Rs. ${it.price} / piece</small></div><div style="text-align:right"><div class="qty">${it.qty} pcs</div><div class="btns"><button class="plus" onclick="change(${i},1)">+</button><button class="minus" onclick="change(${i},-1)">-</button><button class="del" onclick="del(${i})">🗑️</button></div></div></div>`;
+const ITEMS=["QUICK HEAL PRO 1 USER 1 YEAR","QUICK HEAL PRO 1 USER 3 YEAR","QUICK HEAL PRO 2 USER 1 YEAR","QUICK HEAL PRO 2 USER 3 YEAR","QUICK HEAL PRO 3 USER 1 YEAR","QUICK HEAL PRO 5 USER 1 YEAR","QUICK HEAL PRO 10 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 1 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 1 USER 3 YEAR","QUICK HEAL TOTAL SECURITY 2 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 2 USER 3 YEAR","QUICK HEAL TOTAL SECURITY 3 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 5 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 5 USER 3 YEAR","QUICK HEAL TOTAL SECURITY 10 USER 1 YEAR","QUICK HEAL TOTAL SECURITY 10 USER 3 YEAR","QUICK HEAL INTERNET SECURITY 1 USER 1 YEAR","QUICK HEAL INTERNET SECURITY 1 USER 3 YEAR","QUICK HEAL INTERNET SECURITY 2 USER 1 YEAR","QUICK HEAL INTERNET SECURITY 2 USER 3 YEAR","QUICK HEAL INTERNET SECURITY 3 USER 1 YEAR","QUICK HEAL INTERNET SECURITY 3 USER 3 YEAR","QUICK HEAL INTERNET SECURITY 5 USER 1 YEAR","QUICK HEAL INTERNET SECURITY 5 USER 3 YEAR","QUICK HEAL INTERNET SECURITY 10 USER 1 YEAR","QUICK HEAL INTERNET SECURITY 10 USER 3 YEAR","QUICK HEAL SERVER EDITION 1 USER 1 YEAR","QUICK HEAL SERVER EDITION 1 USER 3 YEAR","TR1UP","TS1UP","TR2UP","TS2UP","TR5UP","TS5UP","TR10UP","TS10UP","LR1UP","LS1UP","LR2UP","LS2UP","LR5UP","LR10UP","IR1UP","IR2UP","IR5UP","IR10UP","IS1UP","IS2UP","IS5UP","IS10UP","ER1UP","ES1UP"];
+let purchases=JSON.parse(localStorage.getItem('bright_pur')||'[]');
+let sales=JSON.parse(localStorage.getItem('bright_sales')||'[]');
+let editP=-1, editS=-1, renewFilter='7';
+function fillSelect(id){ document.getElementById(id).innerHTML=ITEMS.map(x=>`<option value="${x}">${x}</option>`).join(''); }
+fillSelect('p-item'); fillSelect('s-item');
+document.getElementById('r-item').innerHTML='<option value="ALL">ALL ITEMS</option>'+ITEMS.map(x=>`<option value="${x}">${x}</option>`).join('');
+let today=new Date().toISOString().slice(0,10);
+['p-date','s-date','f-date','t-date'].forEach(id=>document.getElementById(id).value=today);
+function save(){ localStorage.setItem('bright_pur',JSON.stringify(purchases)); localStorage.setItem('bright_sales',JSON.stringify(sales)); showAll(); }
+function downloadBackup(){ let data={date:new Date().toLocaleString(),purchases,sales}; let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Bright-Stock-Backup-'+today+'.json'; a.click(); alert('Backup Download Thai Gayu!'); }
+function uploadBackup(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); if(d.purchases) purchases=d.purchases; if(d.sales) sales=d.sales; save(); alert('Backup Pacho Avi Gayo!'); }catch(err){ alert('Aa File Sahi Nathi'); } }; r.readAsText(f); }
+function tab(t){ ['stock','purchase','sales','udhar','renewal','report'].forEach(x=>{ document.getElementById('page-'+x).style.display=x==t?'block':'none'; let b=document.getElementById('t'+(x=='stock'?1:x=='purchase'?2:x=='sales'?3:x=='udhar'?4:x=='renewal'?6:5)); if(b) b.classList.toggle('active',x==t); }); if(t=='report') showReport(); }
+function calcTotal(){ let q=parseInt(document.getElementById('s-qty').value)||0, pr=parseInt(document.getElementById('s-price').value)||0, paid=parseInt(document.getElementById('s-paid').value)||0; let tot=q*pr; document.getElementById('s-total').value=tot; document.getElementById('s-baki').value=Math.max(0,tot-paid); }
+function getExpiry(sale){ let years=sale.item.includes('3 YEAR')?3:1; let d=new Date(sale.date); d.setFullYear(d.getFullYear()+years); return d.toISOString().slice(0,10); }
+function getYears(sale){ return sale.item.includes('3 YEAR')?3:1; }
+function daysLeft(exp){ if(!exp) return 9999; let a=new Date(today), b=new Date(exp); return Math.ceil((b-a)/(1000*60*60*24)); }
+function addPurchase(){ let d=document.getElementById('p-date').value,v=document.getElementById('p-vendor').value.trim(),m=document.getElementById('p-mobile').value.trim(),it=document.getElementById('p-item').value,b=document.getElementById('p-batch').value.trim(),q=parseInt(document.getElementById('p-qty').value)||0, pr=parseInt(document.getElementById('p-price').value)||0; if(!q){alert('Qty nakho');return;} let obj={date:d,vendor:v,mobile:m,item:it,batch:b,qty:q,price:pr}; if(editP>=0){ purchases[editP]=obj; alert('Purchase EDIT Thai Gayu!'); cancelEditP(); } else { purchases.unshift(obj); alert('Purchase Save thai gayu'); } document.getElementById('p-qty').value=''; save(); }
+function addSales(){ let d=document.getElementById('s-date').value,v=document.getElementById('s-vendor').value.trim(),m=document.getElementById('s-mobile').value.trim(),it=document.getElementById('s-item').value,b=document.getElementById('s-batch').value.trim(),q=parseInt(document.getElementById('s-qty').value)||0, pr=parseInt(document.getElementById('s-price').value)||0, tot=parseInt(document.getElementById('s-total').value)||0, paid=parseInt(document.getElementById('s-paid').value)||0, baki=Math.max(0,tot-paid); if(!q){alert('Qty nakho');return;} let obj={date:d,vendor:v,mobile:m,item:it,batch:b,qty:q,price:pr,total:tot,paid:paid,baki:baki}; if(editS>=0){ sales[editS]=obj; alert('Sales EDIT Thai Gayu!'); cancelEditS(); } else { sales.unshift(obj); alert(baki>0?`Sales Save! Rs.${baki} Udhar Rahya`:'Sales Save! Pura Paisa Malya'); } ['s-qty','s-price','s-total','s-paid','s-baki'].forEach(id=>document.getElementById(id).value=''); save(); }
+function editP(i){ let p=purchases[i]; editP=i; document.getElementById('p-date').value=p.date; document.getElementById('p-vendor').value=p.vendor||''; document.getElementById('p-mobile').value=p.mobile||''; document.getElementById('p-item').value=p.item; document.getElementById('p-batch').value=p.batch||''; document.getElementById('p-qty').value=p.qty; document.getElementById('p-price').value=p.price||0; document.getElementById('p-title').innerText='✏️ Purchase EDIT Karo'; document.getElementById('p-btn').innerText='✅ UPDATE KARO'; document.getElementById('p-btn').classList.add('editMode'); document.getElementById('p-cancel').style.display='block'; window.scrollTo(0,0); }
+function cancelEditP(){ editP=-1; document.getElementById('p-title').innerText='📥 Purchase Entry'; document.getElementById('p-btn').innerText='+ PURCHASE ADD KARO'; document.getElementById('p-btn').classList.remove('editMode'); document.getElementById('p-cancel').style.display='none'; }
+function editS(i){ let p=sales[i]; editS=i; document.getElementById('s-date').value=p.date; document.getElementById('s-vendor').value=p.vendor||''; document.getElementById('s-mobile').value=p.mobile||''; document.getElementById('s-item').value=p.item; document.getElementById('s-batch').value=p.batch||''; document.getElementById('s-qty').value=p.qty; document.getElementById('s-price').value=p.price||0; document.getElementById('s-paid').value=p.paid||0; calcTotal(); document.getElementById('s-title').innerText='✏️ Sales EDIT Karo'; document.getElementById('s-btn').innerText='✅ UPDATE KARO'; document.getElementById('s-btn').classList.add('editMode'); document.getElementById('s-cancel').style.display='block'; window.scrollTo(0,0); }
+function cancelEditS(){ editS=-1; document.getElementById('s-title').innerText='📤 Sales Entry'; document.getElementById('s-btn').innerText='- SALES ADD KARO'; document.getElementById('s-btn').classList.remove('editMode'); document.getElementById('s-cancel').style.display='none'; }
+function delP(i){ if(confirm('Delete karvu che?')){purchases.splice(i,1);save();} }
+function delS(i){ if(confirm('Delete karvu che?')){sales.splice(i,1);save();} }
+function markPaid(i){ sales[i].paid=sales[i].total; sales[i].baki=0; save(); alert('Paid thai gayu!'); }
+function match(obj,txt){ if(!txt) return true; txt=txt.toLowerCase(); return (obj.date+' '+obj.vendor+' '+(obj.mobile||'')+' '+obj.item+' '+obj.batch+' '+obj.qty).toLowerCase().includes(txt); }
+function setRenewFilter(f){ renewFilter=f; showAll(); }
+function shareRenewal(i){ let p=sales[i]; let exp=getExpiry(p); let msg=`Namaste ${p.vendor||''},%0A%0A🔑 *Bright Stock Key* thi janavanu ke tamari *${p.item}* ni key *${exp}* na roj expire thase.%0A%0ARenewal karavi lo to tamaru computer safe rahse.%0A📞 Call karo: Renewal mate%0A%0AThank You!`; window.open('https://wa.me/'+(p.mobile? '91'+p.mobile.replace(/[^0-9]/g,'').slice(-10):'')+'?text='+msg,'_blank'); }
+function showAll(){
+let s=(document.getElementById('search').value||'').toLowerCase();
+let html='', lowItems=[];
+let totStock=0, totPur=0, totSale=0, totProfit=0, totBaki=0;
+ITEMS.forEach(name=>{
+let pur=purchases.filter(p=>p.item==name).reduce((a,b)=>a+b.qty,0);
+let sal=sales.filter(p=>p.item==name).reduce((a,b)=>a+b.qty,0);
+let bal=pur-sal; totStock+=bal; totPur+=pur; totSale+=sal;
+let avgPur=purchases.filter(p=>p.item==name).reduce((a,b)=>a+b.price*b.qty,0)/Math.max(1,pur);
+let avgSale=sales.filter(p=>p.item==name).reduce((a,b)=>a+b.price*b.qty,0)/Math.max(1,sal);
+totProfit+=(avgSale-avgPur)*sal;
+if(bal<=1 && bal>=0 && (pur>0||sal>0)) lowItems.push(name+' ('+bal+')');
+let batchList=[...new Set(purchases.filter(p=>p.item==name).map(p=>p.batch))].join(', ');
+if((name+' '+batchList).toLowerCase().includes(s)){
+let color=bal<=0?'#dc2626':bal<=1?'#ea580c':'#2563eb';
+let lowTxt=bal<=1?' ⚠️ LOW STOCK - ORDER KARO':'';
+html+=`<div class="item ${bal<=1?'low':''}"><div class="row"><div><b>${name}</b><small>Purchase: ${pur} | Sales: ${sal}<br>Batch: ${batchList||'-'}<br><b style="color:#dc2626">${lowTxt}</b></small></div><div class="qty" style="color:${color}">${bal} pcs</div></div></div>`;
 }
 });
-document.getElementById('list').innerHTML=html;
-document.getElementById('empty').style.display = stock.length?'none':'block';
+document.getElementById('stockList').innerHTML=html;
+document.getElementById('dStock').innerText=totStock; document.getElementById('dPur').innerText=totPur; document.getElementById('dSale').innerText=totSale; document.getElementById('dProfit').innerText='Rs.'+Math.round(totProfit);
+let la=document.getElementById('lowAlert'); if(lowItems.length){ la.style.display='block'; la.innerText='⚠️ LOW STOCK (1 Qty): '+lowItems.join(', '); } else la.style.display='none';
+let expiring=sales.filter(p=>{ let exp=getExpiry(p); let dl=daysLeft(exp); let yrs=getYears(p); if(yrs==1) return dl<=7 && dl>=-30; else return dl<=30 && dl>=-30; });
+let ea=document.getElementById('expAlert'); if(expiring.length){ ea.style.display='block'; ea.innerText=`🔔 RENEWAL ALERT: ${expiring.length} Customer ni Key Have Expire Thavani Che! RENEWAL Page ma Juo`; } else ea.style.display='none';
+let sp=(document.getElementById('searchP').value||''); let ss=(document.getElementById('searchS').value||''); let su=(document.getElementById('searchU').value||''); let srw=(document.getElementById('searchRw').value||'');
+document.getElementById('purchaseList').innerHTML=purchases.map((p,i)=>({p,i})).filter(o=>match(o.p,sp)).map(o=>`<div class="item"><div class="row"><div><b>${o.p.item}</b><small>📅 ${o.p.date} | 🏪 ${o.p.vendor||'-'}<br>📞 ${o.p.mobile||'-'} | 🔢 Batch: ${o.p.batch||'-'} | Qty: ${o.p.qty} | Bhav: Rs.${o.p.price||0}</small></div><div><button class="editBtn" onclick="editP(${o.i})">✏️</button><button class="del" onclick="delP(${o.i})">🗑️</button>${o.p.mobile?`<a href="tel:${o.p.mobile}"><button class="callBtn">📞</button></a>`:''}</div></div></div>`).join('')||'<div class="empty">Koi Purchase Nathi</div>';
+document.getElementById('salesList').innerHTML=sales.map((p,i)=>({p,i})).filter(o=>match(o.p,ss)).map(o=>{ let exp=getExpiry(o.p); let dl=daysLeft(exp); let expTxt=dl<0?`❌ Expire Thai Gayu (${Math.abs(dl)} divas pehla) - Expiry: ${exp}`:dl<=7?`⚠️ ${dl} divas ma Expire - Expiry: ${exp}`:`⏰ Expiry: ${exp} (${dl} divas baki)`; return `<div class="item"><div class="row"><div><b>${o.p.item}</b><small>📅 ${o.p.date} | 👤 ${o.p.vendor||'-'}<br>📞 ${o.p.mobile||'-'} | 🔢 Batch: ${o.p.batch||'-'} | Qty: ${o.p.qty} | Bhav: Rs.${o.p.price||0}<br>💰 Total: Rs.${o.p.total||0} | Paid: Rs.${o.p.paid||0} | <b style="color:#dc2626">Baki: Rs.${o.p.baki||0}</b><br><b style="color:#92400e">${expTxt}</b></small></div><div><button class="editBtn" onclick="editS(${o.i})">✏️</button><button class="del" onclick="delS(${o.i})">🗑️</button>${o.p.baki>0?`<button class="paidBtn" onclick="markPaid(${o.i})">✅ PAID</button>`:''}${o.p.mobile?`<a href="tel:${o.p.mobile}"><button class="callBtn">📞</button></a>`:''}</div></div></div>`; }).join('')||'<div class="empty">Koi Sales Nathi</div>';
+let udhar=sales.map((p,i)=>({p,i})).filter(o=>o.p.baki>0 && match(o.p,su));
+totBaki=udhar.reduce((a,b)=>a+b.p.baki,0);
+document.getElementById('udharList').innerHTML=`<div class="card" style="text-align:center"><b style="font-size:22px;color:#dc2626">Total Baki: Rs.${totBaki}</b></div>`+udhar.map(o=>`<div class="item"><div class="row"><div><b>${o.p.vendor||'Customer'}</b><small>📅 ${o.p.date} | ${o.p.item}<br>📞 ${o.p.mobile||'-'} | Batch: ${o.p.batch} | Total: Rs.${o.p.total} | Paid: Rs.${o.p.paid}</small></div><div><div class="qty" style="color:#dc2626">Rs.${o.p.baki}</div><button class="paidBtn" onclick="markPaid(${o.i})">✅ PAID KARO</button><button class="editBtn" onclick="editS(${o.i});tab('sales')">✏️</button></div></div></div>`).join('')||'<div class="empty">Koi Udhar Nathi - Badha Paisa Malya! 🎉</div>';
+let renewList=sales.map((p,i)=>({p,i,exp:getExpiry(p)})).filter(o=>{
+let dl=daysLeft(o.exp);
+if(renewFilter=='expired') return dl<0;
+if(renewFilter=='7') return dl>=0 && dl<=7;
+if(renewFilter=='30') return dl>=0 && dl<=30;
+return true;
+}).filter(o=>match(o.p,srw)).sort((a,b)=>new Date(a.exp)-new Date(b.exp));
+document.getElementById('renewalList').innerHTML=renewList.map(o=>{ let dl=daysLeft(o.exp); let txt=dl<0?`❌ ${Math.abs(dl)} divas pehla Expire` : dl==0?`❌ AAJE Expire` : `⏰ ${dl} divas ma Expire`; let col=dl<0?'#dc2626':dl<=7?'#ea580c':'#2563eb'; return `<div class="item expire"><div class="row"><div><b>${o.p.vendor||'Customer'}</b><small>📞 ${o.p.mobile||'-'}<br>${o.p.item}<br>📅 Vechyu: ${o.p.date} | ⏰ Expiry (Auto): ${o.exp}<br>Batch: ${o.p.batch||'-'}</small></div><div style="text-align:right"><div class="qty" style="color:${col};font-size:15px">${txt}</div><button class="renewBtn" onclick="shareRenewal(${o.i})">📱 WhatsApp</button>${o.p.mobile?`<a href="tel:${o.p.mobile}"><button class="callBtn">📞 Call</button></a>`:''}</div></div></div>`; }).join('')||'<div class="empty">Koi Renewal Nathi 🎉</div>';
+showReport();
 }
-show();
+function inRange(d){ let f=document.getElementById('f-date').value,t=document.getElementById('t-date').value; return (!f||d>=f)&&(!t||d<=t); }
+function showReport(){ let type=document.getElementById('r-type').value,itemF=document.getElementById('r-item').value, sr=(document.getElementById('searchR').value||''); let f=document.getElementById('f-date').value,t=document.getElementById('t-date').value; document.getElementById('printDate').innerText=`Date: ${f} To ${t} | Type: ${type}`; let rows=''; let totP=0,totS=0,totAmt=0,totBaki=0;
+if(type=='stock'){ ITEMS.forEach(name=>{ if(itemF!='ALL'&&itemF!=name) return; let pur=purchases.filter(p=>p.item==name&&inRange(p.date)&&match(p,sr)).reduce((a,b)=>a+b.qty,0); let sal=sales.filter(p=>p.item==name&&inRange(p.date)&&match(p,sr)).reduce((a,b)=>a+b.qty,0); totP+=pur; totS+=sal; if(pur-sal!=0||itemF!='ALL') rows+=`<tr><td>${name}</td><td>STOCK</td><td>${pur-sal}</td></tr>`; }); }
+if(type=='purchase'||type=='all'){ purchases.filter(p=>inRange(p.date)&&(itemF=='ALL'||p.item==itemF)&&match(p,sr)).forEach(p=>{ totP+=p.qty; rows+=`<tr><td>${p.date}</td><td>PURCHASE<br>${p.item}<br>Vendor: ${p.vendor} | Mob: ${p.mobile||''} | Batch: ${p.batch} | Rs.${p.price}</td><td>+${p.qty}</td></tr>`; }); }
+if(type=='sales'||type=='all'){ sales.filter(p=>inRange(p.date)&&(itemF=='ALL'||p.item==itemF)&&match(p,sr)).forEach(p=>{ totS+=p.qty; totAmt+=p.total||0; totBaki+=p.baki||0; rows+=`<tr><td>${p.date}</td><td>SALES<br>${p.item}<br>Customer: ${p.vendor} | Mob: ${p.mobile||''} | Batch: ${p.batch} | Rs.${p.price} | Total Rs.${p.total} | Baki Rs.${p.baki} | Expiry ${getExpiry(p)}</td><td>-${p.qty}</td></tr>`; }); }
+if(type=='udhar'){ sales.filter(p=>p.baki>0&&inRange(p.date)&&(itemF=='ALL'||p.item==itemF)&&match(p,sr)).forEach(p=>{ totBaki+=p.baki; rows+=`<tr><td>${p.date}</td><td>UDHAR - ${p.vendor} - ${p.mobile||''}<br>${p.item} | Batch: ${p.batch}</td><td>Rs.${p.baki}</td></tr>`; }); }
+document.getElementById('reportList').innerHTML=`<table><tr><th>Date</th><th>Details</th><th>Qty / Amt</th></tr>${rows||'<tr><td colspan=3 style="text-align:center">Koi Data Nathi</td></tr>'}<tr><th colspan=2>Purchase: ${totP} | Sales: ${totS} | Amount: Rs.${totAmt} | Baki: Rs.${totBaki}</th><th>${totP-totS}</th></tr></table>`; }
+function downloadPDF(){ showReport(); window.print(); }
+function shareReport(){ let f=document.getElementById('f-date').value,t=document.getElementById('t-date').value; let txt=`🔑 *Bright Stock Key - Report*%0A📅 ${f} To ${t}%0A%0A`; sales.filter(p=>inRange(p.date)).slice(0,20).forEach(p=>{ txt+=`• ${p.date} - ${p.item} - ${p.vendor} - Qty ${p.qty} - Rs.${p.total} - Baki Rs.${p.baki}%0A`; }); txt+=`%0A Total Sales: ${sales.filter(p=>inRange(p.date)).reduce((a,b)=>a+b.qty,0)} pcs`; window.open('https://wa.me/?text='+txt,'_blank'); }
+function shareUdhar(){ let txt=`💳 *Bright Stock Key - Udhar Hisab*%0A%0A`; sales.filter(p=>p.baki>0).forEach(p=>{ txt+=`• ${p.vendor} (${p.mobile||''}) - ${p.item} - Baki Rs.${p.baki} - ${p.date}%0A`; }); txt+=`%0A Total Baki: Rs.${sales.filter(p=>p.baki>0).reduce((a,b)=>a+b.baki,0)}`; window.open('https://wa.me/?text='+txt,'_blank'); }
+showAll();
 </script>
 </body>
 </html>
